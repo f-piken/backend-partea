@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Sore — Kedai Kopi &amp; Bakery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D9822B',
+        'success': '#1F6E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#932C17',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B4432C',
+        'light-on-primary-container': '#FFE2DC',
+        'light-secondary': '#8F4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA047',
+        'light-on-secondary-container': '#6D3A00',
+        'light-tertiary': '#005869',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007288',
+        'light-on-tertiary-container': '#C1EFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FCDBD5',
+        'light-on-surface-variant': '#58423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DFC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#B4432C',
+        'dark-on-primary-container': '#FFE2DC',
+        'dark-secondary': '#FFB77A',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#AC5E00',
+        'dark-on-secondary-container': '#FFF7F3',
+        'dark-tertiary': '#80D2EB',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#007288',
+        'dark-on-tertiary-container': '#C1EFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#58423D',
+        'dark-on-surface-variant': '#DFC0B9',
+        'dark-outline': '#A68A85',
+        'dark-outline-variant': '#58423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A73923',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Sora:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_cafe</span>
+          </span>
+          <div>
+            <span class="font-headline text-title-md text-light-on-surface block" data-design-text-token="title-md">Kopi Sore</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Kedai Kopi &amp; Bakery</span>
+          </div>
+        </a>
+
+        <nav class="flex items-center gap-gutter-lg" aria-label="Navigasi Utama">
+          <a href="#menu-belanja" class="font-label text-label-md text-light-on-surface hover:text-light-primary" data-design-text-token="label-md">Menu</a>
+          <a href="#cerita" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Cerita</a>
+          <a href="#lokasi" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Lokasi</a>
+        </nav>
+
+        <button id="open-cart-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Keranjang</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-light-on-primary text-light-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section: Block Design + Auto-Sliding Product Carousel -->
+      <section class="max-w-4xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-stretch">
+          <div class="md:col-span-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+                <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">wb_twilight</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Senopati · 07:00 – 22:00</span>
+              </div>
+
+              <h1 class="font-display text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Seduhan Hangat untuk Sore yang Tenang.
+              </h1>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Racikan biji kopi Nusantara dengan gula aren asli dan pastry panggang hangat. Pilih produk favorit langsung dari sini.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <a href="#menu-belanja" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Lihat Semua Menu</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest shadow-md flex flex-col">
+            <div id="hero-carousel" class="relative overflow-hidden flex-1 min-h-[240px] select-none">
+              <div id="hero-carousel-track" class="flex h-full transition-transform duration-300 ease-out"></div>
+              <button id="carousel-prev" type="button" aria-label="Produk sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="carousel-next" type="button" aria-label="Produk berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+            <div class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0 flex-1">
+                <span id="carousel-slide-title" class="font-title text-title-md text-light-on-surface truncate block" data-design-text-token="title-md">Es Kopi Susu Sore</span>
+                <span id="carousel-slide-price" class="font-mono text-mono-sm tabular-nums text-light-primary" data-design-text-token="mono-sm">Rp 26.000</span>
+              </div>
+              <div id="carousel-dots" class="flex items-center gap-1.5"></div>
+              <button id="carousel-buy-btn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+                <span>Beli</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="hero-product-blocks" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm items-stretch"></div>
+      </section>
+
+      <!-- Produk & Menu Belanja -->
+      <section id="menu-belanja" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl">
+        <div class="max-w-4xl mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Menu &amp; Produk Pilihan</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+              Ketuk tombol Beli untuk menambahkan produk ke keranjang belanja Anda.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-filter="Semua" aria-pressed="true" class="filter-chip inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Semua</span>
+            </button>
+            <button type="button" data-filter="Kopi" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Kopi</span>
+            </button>
+            <button type="button" data-filter="Non-Kopi" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Non-Kopi</span>
+            </button>
+            <button type="button" data-filter="Roti &amp; Pastry" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Roti &amp; Pastry</span>
+            </button>
+            <button type="button" data-filter="Makanan" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Makanan</span>
+            </button>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Story -->
+      <section id="cerita" class="max-w-4xl mx-auto px-gutter-lg py-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+          <div class="md:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDA0b_r2_7MDosTWBFThxQKiyhavrMTi0gzZlVIwcjksmfBOM39gGuOO-EIp0LHW9rYzJR37EVzJlf0PZCwShht73ny7OlT7j6nKzG_bNbD9v-GJSWakbxRNSQD7pyWVoQOx-lCw8fSOi_S9G00Svg8wponugqUcBO6Qr-m6L3SYjQzkfyvr8s2lzWaurN4PvwvbRHgOsl6CDCxG6aDMwD3PVhB-uHezg3Vm8OQBKA25IrAVMyd4nLt" alt="Suasana kedai Kopi Sore" class="w-full h-56 object-cover rounded-xl border border-light-outline-variant">
+          </div>
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Dari Sangrai Lokal Hingga Meja Sore Anda</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Kami bekerja sama langsung dengan petani kopi Aceh Gayo dan Flores untuk menjaga karakter rasa cokelat karamel yang lembut di setiap cangkir.
+            </p>
+            <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+              <div class="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-1">
+                <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">100%</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Arabika Pilihan</span>
+              </div>
+              <div class="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-1">
+                <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">15 Mnt</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Siap Ambil</span>
+              </div>
+              <div class="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-1">
+                <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">4.9 / 5</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ulasan Positif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="lokasi" class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Kopi Sore · Outlet Pusat</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Jl. Senopati No. 48, Kebayoran Baru, Jakarta Selatan</span>
+        </div>
+        <div class="flex flex-col gap-1 sm:text-right">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Buka Setiap Hari · 07:00 – 22:00 WIB</span>
+          <span class="font-mono text-mono-sm tabular-nums text-light-primary" data-design-text-token="mono-sm">WhatsApp: 0812-8890-4420</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" hidden class="fixed inset-0 z-50 flex justify-end bg-light-scrim/40">
+    <div class="w-full max-w-md bg-light-surface-container-lowest min-h-[1024px] flex flex-col border-l border-light-outline-variant shadow-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Keranjang Belanja</h2>
+          <p id="drawer-item-summary" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2 item siap dipesan</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Tutup keranjang" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" data-mode="pickup" class="mode-btn py-2 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Ambil di Kedai</button>
+          <button type="button" data-mode="delivery" class="mode-btn py-2 px-gutter-md rounded-full text-light-on-surface-variant font-label text-label-md">Antar Kurir</button>
+        </div>
+
+        <div id="cart-items-list" class="flex flex-col gap-gutter-sm"></div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Nama Pemesan</span>
+            <input id="customer-name" type="text" value="Nadia Putri" class="w-full rounded-md border-light-outline-variant bg-light-surface-container-low px-gutter-md py-2 font-body text-body-md text-light-on-surface">
+          </label>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-light-on-surface">Total Bayar</span>
+          <span id="cart-total" class="font-mono text-mono-lg tabular-nums text-light-primary">Rp 50.000</span>
+        </div>
+        <button id="checkout-submit-btn" type="button" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span id="checkout-btn-label">Bayar Sekarang · Rp 50.000</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="checkout-success-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-scrim/50">
+    <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md shadow-xl">
+      <div class="w-14 h-14 rounded-full bg-success text-on-success flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+      </div>
+      <div>
+        <h3 class="font-headline text-headline-md text-light-on-surface">Pesanan Diterima!</h3>
+        <p id="success-order-desc" class="font-body text-body-md text-light-on-surface-variant mt-1">Nomor pesanan #KS-209 sedang disiapkan.</p>
+      </div>
+      <button id="close-success-btn" type="button" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Selesai</button>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="273b807da0d25cb0===../../images/kopi_susu_sore.jpg|||b52e43c4c0359050===../../images/matcha_latte.jpg|||d82cc11bdbc64def===../../images/butter_croissant.jpg|||70026385e49b7c00===../../images/cappuccino_panas.jpg|||392b3bacf886eff1===../../images/cromboloni_cokelat.jpg|||b2a1c3d80730d05f===../../images/rice_bowl_teriyaki.jpg|||8b11459cb76e667d===../../images/americano_dingin.jpg|||63ec5e95b3e56749===../../images/lychee_tea.jpg">
+    const PRODUCTS = [
+      { id: 1, name: 'Es Kopi Susu Sore', category: 'Kopi', price: 26000, desc: 'Espresso house blend, susu segar, gula aren organik.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDElhgd282EDfgX_ethhwi2cDG528xJDQ1uICf04jtIJFdg_YWMIwCJUBVRueMcNv_IGi-hZFtA2rRkD_P8IC4ZhaL7OXHITEU3CrHFjvRS79bkhHjBliiQ4lcfN8WPXD7d-jqsFK8kf5-9k7EHS3sQcFA4YtVUn1Zfoe0OIerCraO2GoarOKjwwVcKB5StaJWLWcy6eYNRU1-eCr9wWXkVuk42y_MANmnd23pb9i_Hbg50htv0ZfXurw' },
+      { id: 2, name: 'Matcha Latte Dingin', category: 'Non-Kopi', price: 32000, desc: 'Matcha Uji premium dengan susu oat yang creamy.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3m_fwymQEzUYrr6gHXC9xxh3qgdCnD_NCW2e5yJNUe-dmRXq7AEroytIZffuspwscf7RGh-uPZGVqwBMsSayu54ReBd-OCNogi30sq7OkNEvmRQq0jjpdMea56XwuZLhjBf2SGV6q1-HtrGBwd_CxBeqvFKJA9ra_L6TW9OLQjbWFllHqRBLwze35hp4YNtorW4Sr4DLt_bks3bIu5TVAg9DcfRvEs6SiTZXDYMhJ2CJTsfh__w' },
+      { id: 3, name: 'Butter Croissant', category: 'Roti & Pastry', price: 24000, desc: 'Croissant mentega Prancis renyah panggang pagi.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDE0G2nxw9VHMxA-a_IulhowA9f0UAFxxC3hWf6z-Vk_AwRn0xW3DBIk5j4ZBvtvLzuzsgVT8AgM8pm7OlMlngvbuARcu4-ElKZavm5-NeFekr5J4krJO5MJBOLTMvcsJMY8m-8PfTq03k1AfUVVg89BDxiy0MFpXx69_TVCLHM6hvSPfKzgYuJNDCMjS02z1hFmwe59570-AkrWBcYj-SDfKphHue73piM0D-xzMtwAhPxgvKfjWlLY001' },
+      { id: 4, name: 'Cappuccino Panas', category: 'Kopi', price: 28000, desc: 'Double shot espresso dengan microfoam lembut.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC6yBgNFp6OH8WL-c2y1qFH77NTTI1_ltTf-cP6wySn3T-3ERDCSt-qMMGWDCdjHq5ZotXBRx1loFKmyR0UTtrDb9hVF6Go3CtSYhNMU_LpM5-CCC_G4zzir5Os4FH2kTShjgH2GLV6idAtDtLGAxd-zVMutVVMbQ0ZFsKieAMu4mWWO2rQ0OrJ_gnjfTj4WR5rXvfQvi238aS9XzIngJ5j4SUbPWYZAqyrHFxZ1b6iOecWiXWJExQ9nYGg' },
+      { id: 5, name: 'Cromboloni Cokelat', category: 'Roti & Pastry', price: 34000, desc: 'Pastry gulung renyah berisi krim cokelat Belgia.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDfq0_O2_HHDpltC1U4e14-xIC3b2-Iz-eaSJ8YYAIA0hY-eHjxciJ-QrjH8Jnnl4bu7950hIkfhAuUmjR8rPn9Dt6P0Ar4dfVdq8K6RxcKdJj4w8JMrVMUcqWE5k8aBHCcTq7TGvkJOzCwt8F8xaP4uKz1jAkWxHkrMHKuUWOSBTIs1H9B9KNEm2U8sp43xgtAoDa6h5P6aV85i8_cBsZ6JcNMpa4FXOYzkXpAD7S3k3dc93yKq87_pg3KS5w' },
+      { id: 6, name: 'Rice Bowl Ayam Teriyaki', category: 'Makanan', price: 42000, desc: 'Nasi hangat dengan ayam panggang saus teriyaki.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA2KrPlXi68RoYCxnEkSEV6ziU2TKIK6Bc6mBd0pccltqHL5U94MFL7sdd3DkXCNovss7E7W8B61GFt_SL8JcFJfEMtk155c-rtM8RInps45zw-uV5jb7z3D6x6kTJx4c6Vj95-6v9L2MsB_Klwdoswqj4xfkq7NGR9IFsEACQsU85eUYVXWwSo6un17t5M1ZPvkNW6StNZ9j35t8LGqSKY-X2sjqEYuLe0GKnevcWB8qP9XntZ93AFqI_i2y4' },
+      { id: 7, name: 'Americano Dingin', category: 'Kopi', price: 22000, desc: 'Espresso single-origin Aceh Gayo yang segar.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDv8advVrRJwhd3VfOfWn8P71QI-FeiIbkT06vX7S3rhk6yu_swrdvYRxudIBS1ugbivXKlTPcRZdGmGs1FuflnyUjYs44CqdlCxkIj62Rcv2GQqN95uFHbP_PFWqvUCVCSAK_3A3kYj6KF-lsMnqDSDcIk2pgBg-pQ-r-wW8u1L19HU4ZjwyrHErWGo7y-8iSll91w-39JvUuiyVxHn3qnBzZKdPOQeGpsm02WplCldvYf2Asj4UUZnDmP' },
+      { id: 8, name: 'Lychee Tea Segar', category: 'Non-Kopi', price: 25000, desc: 'Teh hitam seduh dingin dengan buah leci manis.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDvYjYlpj8nn94UeYSEsZHSX_9Sz4-9qGxm8By5JYH0lEI2K0ci1mFACemnfUjCpYdig1fAkXZXfSeFPYNVv34C-FUtQvDWxJvyEEPx1m0VWY7R0jr4DYFZpdQo_u8rBu-dhGWEaxgKoXjdfPWHeSJqNR3FB8Ss5-XuZrFoQpviLHw5LS1ZJ41ynPZO01qAueb7EZS9vQOGIjdT-Rmapya9o97OKcze6bGDH3VDZhPBP8hZVFA' }
+    ];
+    let activeCategory = 'Semua';
+    let deliveryMode = 'pickup';
+    let cart = { 1: 1, 3: 1 };
+    const formatRp = n => 'Rp ' + n.toLocaleString('id-ID');
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'Semua' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const actionHtml = qty > 0
+          ? `<div class="inline-flex items-center gap-1 bg-light-surface-container rounded-full p-1">
+               <button type="button" onclick="updateQty(${p.id}, -1)" class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">remove</span></button>
+               <span class="font-mono text-mono-sm tabular-nums px-1.5">${qty}</span>
+               <button type="button" onclick="updateQty(${p.id}, 1)" class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">add</span></button>
+             </div>`
+          : `<button type="button" onclick="updateQty(${p.id}, 1)" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+               <span class="material-symbols-outlined text-[16px]">add</span>
+               <span>Beli</span>
+             </button>`;
+        return `
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-40 rounded object-cover">
+              <div class="px-1 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${p.category}</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${p.name}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${p.desc}</p>
+              </div>
+            </div>
+            <div class="px-1 pt-gutter-xs flex items-center justify-between border-t border-light-outline-variant/60">
+              <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">${formatRp(p.price)}</span>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      const count = entries.reduce((s, [, q]) => s + q, 0);
+      const subtotal = entries.reduce((s, [id, q]) => s + PRODUCTS.find(p => p.id === Number(id)).price * q, 0);
+      const total = subtotal + (deliveryMode === 'delivery' && subtotal > 0 ? 10000 : 0);
+      document.getElementById('header-cart-count').textContent = count;
+      document.getElementById('drawer-item-summary').textContent = count > 0 ? `${count} item siap dipesan` : 'Keranjang kosong';
+      document.getElementById('cart-total').textContent = formatRp(total);
+      document.getElementById('checkout-btn-label').textContent = count > 0 ? `Bayar Sekarang · ${formatRp(total)}` : 'Pilih Produk';
+      document.getElementById('cart-items-list').innerHTML = entries.map(([id, q]) => {
+        const p = PRODUCTS.find(x => x.id === Number(id));
+        return `<div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <img src="${p.img}" alt="${p.name}" class="w-11 h-11 rounded object-cover">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-light-on-surface truncate">${p.name}</p>
+            <p class="font-mono text-mono-sm tabular-nums text-light-primary">${formatRp(p.price * q)}</p>
+          </div>
+          <div class="inline-flex items-center gap-1">
+            <button type="button" onclick="updateQty(${p.id}, -1)" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">remove</span></button>
+            <span class="font-mono text-mono-sm tabular-nums w-5 text-center">${q}</span>
+            <button type="button" onclick="updateQty(${p.id}, 1)" class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">add</span></button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      if (cart[id] === 0) delete cart[id];
+      renderProducts();
+      renderCart();
+    }
+
+    document.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach(b => {
+          const active = b.dataset.filter === activeCategory;
+          b.className = active
+            ? 'filter-chip inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary'
+            : 'filter-chip inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant';
+        });
+        renderProducts();
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        deliveryMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          const active = b.dataset.mode === deliveryMode;
+          b.className = active
+            ? 'mode-btn py-2 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+            : 'mode-btn py-2 px-gutter-md rounded-full text-light-on-surface-variant font-label text-label-md';
+        });
+        renderCart();
+      });
+    });
+
+    document.getElementById('open-cart-btn').addEventListener('click', () => document.getElementById('cart-drawer').hidden = false);
+    document.getElementById('close-cart-btn').addEventListener('click', () => document.getElementById('cart-drawer').hidden = true);
+    document.getElementById('checkout-submit-btn').addEventListener('click', () => {
+      if (Object.values(cart).reduce((a, b) => a + b, 0) === 0) return;
+      document.getElementById('cart-drawer').hidden = true;
+      document.getElementById('checkout-success-modal').hidden = false;
+    });
+    document.getElementById('close-success-btn').addEventListener('click', () => {
+      document.getElementById('checkout-success-modal').hidden = true;
+      cart = {};
+      renderProducts();
+      renderCart();
+    });
+
+    const HERO_SLIDES = [PRODUCTS[0], PRODUCTS[1], PRODUCTS[2], PRODUCTS[4]];
+    let slideIdx = 0;
+    let autoSlideTimer = null;
+
+    function renderHeroCarousel() {
+      document.getElementById('hero-carousel-track').innerHTML = HERO_SLIDES.map(p => `
+        <div class="w-full shrink-0 h-full"><img src="${p.img}" alt="${p.name}" class="w-full h-[240px] object-cover"></div>
+      `).join('');
+      updateCarouselUI();
+    }
+
+    function updateCarouselUI() {
+      const p = HERO_SLIDES[slideIdx];
+      document.getElementById('hero-carousel-track').style.transform = `translateX(-${slideIdx * 100}%)`;
+      document.getElementById('carousel-slide-title').textContent = p.name;
+      document.getElementById('carousel-slide-price').textContent = formatRp(p.price);
+      document.getElementById('carousel-buy-btn').onclick = () => updateQty(p.id, 1);
+      document.getElementById('carousel-dots').innerHTML = HERO_SLIDES.map((_, i) => `
+        <button type="button" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2 rounded-full ${i === slideIdx ? 'w-4 bg-light-primary' : 'w-2 bg-light-outline-variant'}"></button>
+      `).join('');
+    }
+
+    function goToSlide(idx) {
+      slideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+      updateCarouselUI();
+    }
+
+    function startAutoSlide() {
+      if (autoSlideTimer) clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => goToSlide(slideIdx + 1), 4000);
+    }
+
+    function renderHeroBlocks() {
+      document.getElementById('hero-product-blocks').innerHTML = HERO_SLIDES.map(p => `
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm">
+          <img src="${p.img}" alt="${p.name}" class="w-14 h-14 rounded object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-title text-title-sm text-light-on-surface truncate">${p.name}</h3>
+            <span class="font-mono text-mono-sm tabular-nums text-light-primary">${formatRp(p.price)}</span>
+          </div>
+          <button type="button" onclick="updateQty(${p.id}, 1)" aria-label="Beli ${p.name}" class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('carousel-prev').addEventListener('click', () => { goToSlide(slideIdx - 1); startAutoSlide(); });
+    document.getElementById('carousel-next').addEventListener('click', () => { goToSlide(slideIdx + 1); startAutoSlide(); });
+    let touchStartX = 0;
+    const carouselEl = document.getElementById('hero-carousel');
+    carouselEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    carouselEl.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goToSlide(slideIdx + (diff > 0 ? 1 : -1));
+    }, { passive: true });
+
+    renderHeroCarousel();
+    renderHeroBlocks();
+    startAutoSlide();
+    renderProducts();
+    renderCart();
+  </script>
+
+
+</body></html>

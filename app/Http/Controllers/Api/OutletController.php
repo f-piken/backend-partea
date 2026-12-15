@@ -157,14 +157,6 @@ class OutletController extends Controller
             ], 422);
         }
 
-        // Cegah penghapusan outlet yang sudah memiliki transaksi
-        if ($outlet->transactions()->exists()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Outlet tidak dapat dihapus karena sudah memiliki transaksi.',
-            ], 422);
-        }
-
         $outlet->delete();
 
         return response()->json([

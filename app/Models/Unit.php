@@ -15,12 +15,15 @@ class Unit extends Model
         'abbreviation',
         'description',
         'is_active',
+        'base_unit_id',
+        'factor',
     ];
 
     protected function casts(): array
     {
         return [
             'is_active' => 'boolean',
+            'factor' => 'float',
         ];
     }
 

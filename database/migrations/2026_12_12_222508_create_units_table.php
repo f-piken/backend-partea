@@ -16,6 +16,10 @@ return new class extends Migration
 
             $table->text('description')->nullable();
 
+            // Satuan turunan, contoh: 1 gr = 0.001 kg
+            $table->foreignId('base_unit_id')->nullable()->constrained('units')->restrictOnDelete();
+            $table->decimal('factor', 18, 6)->nullable();
+
             $table->boolean('is_active')->default(true);
 
             $table->timestamps();

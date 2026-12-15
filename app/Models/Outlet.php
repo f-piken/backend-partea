@@ -38,16 +38,4 @@ class Outlet extends Model
             'is_available',
         ])->withTimestamps();
     }
-
-    // Relasi ke inventaris
-    public function inventories(): HasMany
-    {
-        return $this->hasMany(Inventory::class);
-    }
-
-    // Relasi ke transaksi
-    public function transactions(): HasMany
-    {
-        return $this->hasMany(Transaction::class);
-    }
 }

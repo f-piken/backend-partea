@@ -61,9 +61,7 @@ class ProductSeeder extends Seeder
                 'name' => $item['category'],
             ]);
 
-            $unit = Unit::firstOrCreate([
-                'name' => $item['unit'],
-            ]);
+            $unit = Unit::firstOrCreate(['abbreviation' => 'pcs'], ['name' => 'Pieces']);
 
             $product = Product::updateOrCreate(
                 ['sku' => $item['sku']],

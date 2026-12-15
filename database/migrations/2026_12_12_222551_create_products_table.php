@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -29,6 +28,9 @@ return new class extends Migration
             $table->decimal('cost_price', 15, 2)->default(0);
 
             $table->string('image')->nullable();
+
+            // Bahan per porsi: [{inventory_id, qty, unit}]
+            $table->json('recipe')->nullable();
 
             $table->boolean('is_active')->default(true);
 

@@ -22,6 +22,7 @@ class Product extends Model
         'cost_price',
         'image',
         'is_active',
+        'recipe',
     ];
 
     protected function casts(): array
@@ -29,6 +30,7 @@ class Product extends Model
         return [
             'cost_price' => 'decimal:2',
             'is_active' => 'boolean',
+            'recipe' => 'array',
         ];
     }
 
