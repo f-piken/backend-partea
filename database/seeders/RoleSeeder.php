@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\{Permission, Role};
 use Spatie\Permission\PermissionRegistrar;
 
@@ -23,31 +24,32 @@ class RoleSeeder extends Seeder
         }
 
         $roles = [
-            'Super Admin' => [100, $all],
-            'Pemilik' => [100, $all],
-            'Admin' => [80, array_diff($all, ['margin.view'])],
-            'Manager Outlet' => [60, ['dashboard.view', 'reports.view', 'transactions.create', 'transactions.view', 'transactions.manage', 'expenses.manage', 'menus.manage', 'inventory.manage']],
-            'Kasir' => [20, ['dashboard.view', 'transactions.create', 'transactions.view', 'expenses.manage']],
-            'Staff' => [20, ['inventory.manage']],
+            'Super Admin' => $all,
+            'Pemilik' => $all,
+            'Admin' => array_diff($all, ['users.manage', 'margin.view']),
+            'Manager Outlet' => ['dashboard.view', 'reports.view', 'transactions.create', 'transactions.view', 'transactions.manage', 'expenses.manage', 'menus.manage', 'inventory.manage'],
+            'Kasir' => ['dashboard.view', 'transactions.create', 'transactions.view', 'expenses.manage'],
+            'Staff' => ['inventory.manage'],
         ];
-        foreach ($roles as $name => [$level, $permissions]) {
-            $role = Role::findOrCreate($name, 'web');
-            $role->forceFill(['level' => $level, 'is_system' => true])->save();
-            $role->syncPermissions($permissions);
+        foreach ($roles as $name => $permissions) {
+            Role::findOrCreate($name, 'web')->syncPermissions($permissions);
         }
 
-        $users = [
-            ['budi', 'Budi Santoso', 'Pemilik', 'Semua Outlet'],
-            ['rina', 'Rina', 'Kasir', 'Outlet Pusat'],
-            ['andi', 'Andi', 'Kasir', 'Outlet Surabaya'],
-        ];
-        foreach ($users as [$username, $name, $role, $outlet]) {
-            $user = User::where('username', $username)->first() ?? new User;
-            $user->forceFill([
-                'username' => $username, 'name' => $name, 'outlet' => $outlet,
-                'email' => "$username@partea.local", 'password' => 'password123', // otomatis di-hash
-            ])->save();
-            $user->syncRoles($role);
+        // Satu-satunya user awal. Password hanya dibuat saat akun belum ada.
+        $username = env('SUPER_ADMIN_USERNAME', 'superadmin');
+        $user = User::where('username', $username)->first();
+        if (! $user) {
+            $password = env('SUPER_ADMIN_PASSWORD') ?: Str::password(16, symbols: false);
+            $user = (new User)->forceFill([
+                'username' => $username,
+                'name' => env('SUPER_ADMIN_NAME', 'Super Admin'),
+                'email' => env('SUPER_ADMIN_EMAIL', "$username@partea.local"),
+                'outlet' => 'Semua Outlet',
+                'password' => $password, // otomatis di-hash
+            ]);
+            $user->save();
+            $this->command?->warn("Super admin dibuat. Username: $username | Password: $password (catat dan segera ganti)");
         }
+        $user->syncRoles('Super Admin');
     }
 }
