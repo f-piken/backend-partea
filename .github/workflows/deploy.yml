@@ -21,4 +21,4 @@ jobs:
             pwd
             git status
             git fetch origin main
-            git pull origin mai
+            git pull origin main
