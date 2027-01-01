@@ -20,17 +20,21 @@ class Product extends Model
         'name',
         'description',
         'cost_price',
+        'fix_cost',
         'image',
         'is_active',
         'recipe',
+        'staff_consumption',
     ];
 
     protected function casts(): array
     {
         return [
             'cost_price' => 'decimal:2',
+            'fix_cost' => 'decimal:2',
             'is_active' => 'boolean',
             'recipe' => 'array',
+            'staff_consumption' => 'boolean',
         ];
     }
 

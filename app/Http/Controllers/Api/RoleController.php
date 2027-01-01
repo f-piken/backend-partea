@@ -9,13 +9,14 @@ use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
+use App\Support\PermissionCatalog;
 
 class RoleController extends Controller
 {
     private function actor(Request $request)
     {
         $actor = $request->user();
-        abort_unless($actor && $actor->can('users.manage'), 403, 'Anda tidak memiliki izin mengelola role.');
+        abort_unless($actor && ($actor->can('users.manage') || $actor->can('roles.view') || $actor->can('roles.create') || $actor->can('roles.edit') || $actor->can('roles.delete')), 403, 'Anda tidak memiliki izin mengelola role.');
         return $actor;
     }
 
@@ -44,20 +45,21 @@ class RoleController extends Controller
 
     private function permissionCatalog(): array
     {
-        return [
-            'Dashboard' => ['dashboard.view' => 'Lihat dashboard'],
-            'Kasir & Transaksi' => ['transactions.create' => 'Buat transaksi', 'transactions.view' => 'Lihat transaksi', 'transactions.manage' => 'Kelola transaksi'],
-            'Operasional' => ['expenses.manage' => 'Kelola pengeluaran', 'menus.manage' => 'Kelola produk & menu', 'categories.manage' => 'Kelola kategori', 'units.manage' => 'Kelola satuan', 'inventory.manage' => 'Kelola inventaris & stok'],
-            'Outlet' => ['outlets.manage' => 'Kelola outlet', 'outlets.all' => 'Akses semua outlet'],
-            'Analisis & Sistem' => ['reports.view' => 'Lihat laporan', 'logs.view' => 'Lihat log', 'margin.view' => 'Lihat margin', 'settings.manage' => 'Kelola pengaturan', 'users.manage' => 'Kelola pengguna & role'],
-        ];
+        return PermissionCatalog::groups();
     }
 
     public function index(Request $request)
     {
         $actor = $this->actor($request);
         $level = $this->actorLevel($actor);
-        $roles = Role::query()->with('permissions')->orderByDesc('level')->get()->map(function (Role $role) use ($actor, $level) {
+        $roleQuery = Role::query()->with('permissions')->orderByDesc('level');
+
+        // Pemilik tidak boleh mengetahui keberadaan/konfigurasi role Super Admin.
+        if (! $actor->hasRole('Super Admin')) {
+            $roleQuery->where('name', '!=', 'Super Admin');
+        }
+
+        $roles = $roleQuery->get()->map(function (Role $role) use ($actor, $level) {
             return [
                 'id' => $role->id,
                 'name' => $role->name,
@@ -77,9 +79,10 @@ class RoleController extends Controller
     public function store(Request $request)
     {
         $actor = $this->actor($request);
+        abort_unless($actor->can('roles.create') || $actor->can('users.manage'), 403, 'Tidak memiliki izin membuat role.');
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100', 'regex:/^[A-Za-z0-9 _.-]+$/', Rule::unique('roles', 'name')->where('guard_name', 'web')],
-            'level' => ['required', 'integer', 'min:1', 'max:99'],
+            'level' => ['required', 'integer', 'min:1', 'max:199'],
             'permissions' => ['sometimes', 'array'],
             'permissions.*' => ['string', 'exists:permissions,name'],
         ]);
@@ -101,10 +104,11 @@ class RoleController extends Controller
     public function update(Request $request, Role $role)
     {
         $actor = $this->actor($request);
+        abort_unless($actor->can('roles.edit') || $actor->can('users.manage'), 403, 'Tidak memiliki izin mengedit role.');
         $this->manageableRole($actor, $role);
         $data = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'max:100', 'regex:/^[A-Za-z0-9 _.-]+$/', Rule::unique('roles', 'name')->where('guard_name', 'web')->ignore($role->id)],
-            'level' => ['sometimes', 'required', 'integer', 'min:1', 'max:99'],
+            'level' => ['sometimes', 'required', 'integer', 'min:1', 'max:199'],
             'permissions' => ['sometimes', 'array'],
             'permissions.*' => ['string', 'exists:permissions,name'],
         ]);
@@ -125,6 +129,7 @@ class RoleController extends Controller
     public function destroy(Request $request, Role $role)
     {
         $actor = $this->actor($request);
+        abort_unless($actor->can('roles.delete') || $actor->can('users.manage'), 403, 'Tidak memiliki izin menghapus role.');
         $this->manageableRole($actor, $role);
         $count = DB::table('model_has_roles')->where('role_id', $role->id)->count();
         abort_if($count > 0, 422, 'Role masih digunakan oleh pengguna. Pindahkan pengguna ke role lain terlebih dahulu.');

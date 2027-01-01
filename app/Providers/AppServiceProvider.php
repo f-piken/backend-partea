@@ -7,20 +7,21 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Super Admin lolos semua pengecekan izin
-        Gate::before(fn ($user) => $user->hasRole('Super Admin') ? true : null);
+        // Pemilik dan Super Admin memperoleh akses penuh aplikasi.
+        // Batasan hierarki pengelolaan akun/role tetap ditegakkan di controller.
+        Gate::before(function ($user, string $ability) {
+            if ($user->hasAnyRole(['Super Admin', 'Pemilik'])) {
+                return true;
+            }
+
+            return null;
+        });
     }
 }

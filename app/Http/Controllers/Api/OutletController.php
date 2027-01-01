@@ -75,6 +75,7 @@ class OutletController extends Controller
                 'nullable',
                 'string',
             ],
+            'map_location' => ['nullable', 'string', 'max:500'],
             'is_active' => [
                 'sometimes',
                 'boolean',
@@ -129,6 +130,7 @@ class OutletController extends Controller
                 'nullable',
                 'string',
             ],
+            'map_location' => ['nullable', 'string', 'max:500'],
             'is_active' => [
                 'sometimes',
                 'boolean',

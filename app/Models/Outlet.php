@@ -17,12 +17,34 @@ class Outlet extends Model
         'phone',
         'address',
         'is_active',
+        'online_closed',
+        'map_location',
     ];
 
     protected function casts(): array
     {
         return [
             'is_active' => 'boolean',
+            'online_closed' => 'boolean',
+        ];
+    }
+
+    /** Apakah outlet sedang menerima pesanan dari halaman customer. */
+    public function orderingStatus(): array
+    {
+        $open = (string) config('online_order.open', '09:00');
+        $close = (string) config('online_order.close', '23:00');
+        $now = now(config('online_order.timezone', 'Asia/Jakarta'))->format('H:i');
+        $inHours = $now >= $open && $now < $close;
+
+        return [
+            'open' => $inHours && ! $this->online_closed,
+            'hours' => "{$open} – {$close} WIB",
+            'message' => match (true) {
+                ! $inHours => "Pemesanan tutup. Buka setiap hari pukul {$open} – {$close} WIB.",
+                (bool) $this->online_closed => 'Outlet ini sedang tidak menerima pesanan.',
+                default => null,
+            },
         ];
     }
 
