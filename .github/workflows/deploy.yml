@@ -1,0 +1,21 @@
+name: Deploy via SSH
+
+on:
+  push:
+    branches:
+      - main # ganti jadi "master" jika branch utama Anda bernama master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy ke Jagoan Hosting via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            cd ~/public_html
+            git pull origin main
